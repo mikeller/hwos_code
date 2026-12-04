@@ -23,9 +23,9 @@
 ;
 #endif
 
-#define fw_version_major		.10
-#define fw_version_minor		.99
-#define fw_version_beta			0x00
+#define fw_version_major		.3
+#define fw_version_minor		.39
+#define fw_version_beta			0x01
 
 
 #ifdef xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -43,8 +43,8 @@
 #endif
 
 #define firmware_creation_year	.26;0x18
-#define firmware_creation_month	.10;0x09
-#define firmware_creation_day	.12;0x06
+#define firmware_creation_month	.12;0x09
+#define firmware_creation_day	.04;0x06
 
 #define firmware_expire_year	.29;0x18
 #define firmware_expire_month	.09;0x08
@@ -64,7 +64,7 @@
 ;                                                                                    122.880 max. available
 #endif
 
-#define _hwos_sport
+#define _hwos_tech_3_cR
 
 
 #ifdef xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -80,7 +80,7 @@
 #endif
 
 #define _language_1		en
-#define _language_2		de
+#define _language_2		none
 
 
 #ifdef xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

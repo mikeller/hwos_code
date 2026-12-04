@@ -1007,6 +1007,12 @@ comm_read_option:
 	cpfseq	lo						; received option index for button polarity ?
 	bra	$+4						; NO
 	bra		comm_read_button_polarity		; YES - process button polarity read
+	
+	; option index = 0x60 - special handling logbook offset
+	movlw	0x60
+	cpfseq	lo						; received option index for button polarity ?
+	bra	$+4						; NO
+	bra		comm_read_logbook_offset		; YES - process logbook offset read
 
 	; option index 0x1F - 0xF9: options managed by option table
 	movlw	0xF9						; last option index for options
@@ -1046,7 +1052,13 @@ comm_write_option:
 	cpfseq	lo						; received option index for button polarity ?
 	bra	$+4						; NO
 	bra		comm_write_button_polarity		; YES - process button polarity write
-
+	
+	; option index = 0x60 - special handling Logbook-Offset
+	movlw	0x60
+	cpfseq	lo						; received option index for button polarity ?
+	bra	$+4						; NO
+	bra		comm_write_logbook_offset		; YES - process Logbook-Offset write
+	
 	; option index 0x1F - 0xF9: options managed by option table
 	movlw	0xF9						; last option index for options
 	cpfsgt	lo							; received option index > end of options range?
@@ -1107,6 +1119,24 @@ comm_write_button_polarity:
 	bra		comm_command_loop			;     - done, back to command loop
 
 
+;-----------------------------------------------------------------------------
+; Read Logbook Offset
+; 
+comm_read_logbook_offset:
+    	call	eeprom_log_offset_read			; read current logbook offset into mpr
+	SERIAL_CC_SEND	mpr+0				; send current logbook offset LOW
+	SERIAL_CC_SEND	mpr+1				; send current logbook offset HIGH
+	bra		comm_command_loop			; done, back to command loop
+	
+;-----------------------------------------------------------------------------
+; Write Logbook Offset
+; 
+comm_write_logbook_offset:
+    	SERIAL_CC_RECEIVE mpr+0				; (try to) receive logbook offset LOW
+	SERIAL_CC_RECEIVE mpr+1				; (try to) receive logbook offset HIGH
+	call	eeprom_log_offset_write			;     - store incremented offset as new offset
+	bra		comm_command_loop			;     - done, back to command loop
+	
 ;-----------------------------------------------------------------------------
 ; Read a Gas/Diluent Dataset
 ;
@@ -1266,10 +1296,6 @@ comm_write_sp:
 	lfsr	FSR0,opt_setpoint_cbar		; load base address of setpoint cbar values
 	movlw	0x1A						; compute SP index from option index...
 	subwf	lo,W						; ...making WREG         point to cbar value
-
-	bnz		comm_write_sp_exec			; selected SP is 2...5 -> execute write
-	tstfsz	up							; SP1: change depth = 0 ?
-	bra		comm_command_error			; NO - show error message and back to command loop
 
 comm_write_sp_exec:
 	movff	hi,PLUSW0					; set cbar value

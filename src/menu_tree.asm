@@ -2296,8 +2296,9 @@ do_new_battery_select:
 	movlw	0x11						; OSTC 2 (2015 model)
 	cpfseq	HW_descriptor
 	bra		$+4
-	bra		use_18650_battery
-
+	;bra		use_18650_battery
+	bra	    do_menu_new_battery_other_model		; Work-around for non-detecting the ambient light sensor in the OSTC plus
+	
 	movlw	0x91						; OSTC 2 (2015 model) with block write
 	cpfseq	HW_descriptor
 	bra		$+4
